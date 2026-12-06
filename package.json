@@ -1,0 +1,14 @@
+{
+  "name": "crabhook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ImGui trainer for Fishing Crab Master (https://cubk.cn/rust/)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --experimental-vm-modules test-trainer.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
