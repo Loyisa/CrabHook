@@ -2,6 +2,8 @@
 
 适用于单机网页小游戏 [钓蟹达人](https://cubk.cn/rust/) 的 Dear ImGui Default Dark 风格修改器，支持桌面端与手机横屏自适应，提供 **F12 压缩版**、**油猴脚本版**、**浏览器书签版** 三种使用方式。
 
+![CrabHook Preview](./assets/preview.jpg)
+
 ## 目录结构
 
 ```
