@@ -441,6 +441,18 @@ console.log('=== Suite A: dist/CrabHook.js full end-to-end ===');
   assert.equal(ui('win').style.display, 'block');
   assert.equal(env.getCfg().menuOpen, true);
 
+  // macOS adaptation: title shows [RSHIFT], Right Shift and Help (macOS Insert) both toggle menu
+  env.sandbox.innerWidth = 1440;
+  env.sandbox.innerHeight = 900;
+  env.sandbox.matchMedia = () => ({ matches: false });
+  env.sandbox.navigator = { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', platform: 'MacIntel', maxTouchPoints: 0 };
+  env.winTarget.dispatchEvent({ type: 'resize' });
+  assert.equal(ui('title-text').textContent, 'CrabHook [RSHIFT]', 'macOS title should show [RSHIFT]');
+  env.winTarget.dispatchEvent({ type: 'keydown', key: 'Shift', code: 'ShiftRight', preventDefault() {} });
+  assert.equal(ui('win').style.display, 'none', 'macOS Right Shift should hide menu');
+  env.winTarget.dispatchEvent({ type: 'keydown', key: 'Help', code: 'Help', preventDefault() {} });
+  assert.equal(ui('win').style.display, 'block', 'macOS Help (external Insert) should show menu');
+
   // Idempotent re-run
   const curCanvas = env.getCanvas();
   await env.runScript(code, 'dist/CrabHook.js');

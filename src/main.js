@@ -92,8 +92,18 @@
     const ua = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(nav?.userAgent || '');
     return !!(coarse || ua || (small && ((nav?.maxTouchPoints || 0) > 0 || 'ontouchstart' in window)));
   };
+  const detectMac = () => {
+    const nav = typeof navigator !== 'undefined' ? navigator : null;
+    return /Mac/i.test(nav?.platform || nav?.userAgent || '');
+  };
 
   let isMobile = detectMobile();
+  let isMac = !isMobile && detectMac();
+  const isToggleKey = e => {
+    if (e.repeat) return false;
+    if (e.key === 'Insert' || e.code === 'Insert' || e.key === 'Help' || e.code === 'Help') return true;
+    return isMac && e.code === 'ShiftRight' && !/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');
+  };
   const wasPlaying = !!document.getElementById('copy')?.hidden;
   canvas.replaceWith(canvas.cloneNode(true));
 
@@ -313,9 +323,10 @@
     };
     const applyLayout = () => {
       isMobile = detectMobile();
+      isMac = !isMobile && detectMac();
       menuWin.classList.toggle('mobile', isMobile);
       wmEl.classList.toggle('mobile', isMobile);
-      titleEl.textContent = isMobile ? 'CrabHook' : 'CrabHook [INS]';
+      titleEl.textContent = isMobile ? 'CrabHook' : isMac ? 'CrabHook [RSHIFT]' : 'CrabHook [INS]';
       if (isMobile && !menuWin.style.left) { menuWin.style.top = '6px'; menuWin.style.left = '6px'; }
       clampPos();
     };
@@ -326,7 +337,7 @@
     ['pointerdown', 'pointermove', 'mousedown', 'click'].forEach(ev =>
       menuWin.addEventListener(ev, e => { e.stopPropagation(); if (ev === 'pointerdown') rtApi?.unlockAudio(); })
     );
-    menuWin.addEventListener('keydown', e => { if (e.key !== 'Insert' && e.code !== 'Insert') e.stopPropagation(); });
+    menuWin.addEventListener('keydown', e => { if (!isToggleKey(e)) e.stopPropagation(); });
 
     const tabBtns = [...shadow.querySelectorAll('.tab')], panes = [...shadow.querySelectorAll('.pane')];
     const setTab = name => {
@@ -464,10 +475,16 @@
     syncUI();
     setInterval(() => syncUI(false), 250);
     window.addEventListener('keydown', e => {
-      if (e.key === 'Insert' || e.code === 'Insert') { e.preventDefault(); hack.toggleUI(); }
+      if (isToggleKey(e)) { e.preventDefault(); hack.toggleUI(); }
     });
   }
 
   buildUI();
-  console.log(isMobile ? '[CrabHook] Loaded (Mobile). Tap "Menu" in top-right HUD.' : '[CrabHook] Loaded. Press INS to toggle menu.');
+  console.log(
+    isMobile
+      ? '[CrabHook] Loaded (Mobile). Tap "Menu" in top-right HUD.'
+      : isMac
+        ? '[CrabHook] Loaded (macOS). Press Right Shift (or Insert/Help) to toggle menu.'
+        : '[CrabHook] Loaded. Press INS to toggle menu.'
+  );
 })();
