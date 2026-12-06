@@ -39,7 +39,7 @@
     autoFish: false, autoFire: false, silentAim: false, noCorro: true,
     sureCatch: true, rapidFire: false, freeShot: false, hitboxScale: 1, hookSpeed: 1,
     // Visuals
-    espBox: false, espInfo: false, espLines: false, cleanMode: false, watermark: false,
+    espBox: false, espInfo: false, espLines: false, cleanMode: false, cleanHud: false, watermark: false,
     // Exploits
     spawnRate: 1, freezeCrabs: false,
     // Misc
@@ -188,12 +188,35 @@
     ['ze-back', 'i=1500*e*(n.crab?.7:1);', 'i=1500*e*(__H.cfg.hookSpeed||1)*(n.crab?.7:1);'],
     ['He-size', 'let r=46+n.tier*5,', 'let r=46+Math.min(n.tier,9)*5,'],
     ['Ze-esp', 'if(x===`play`){He();', 'if(x===`play`){!G&&__H._draw();He();'],
+    ['Je-ticker',
+      'd.fillStyle=`rgba(0,0,0,.5)`,d.fillRect(0,0,c,28),d.font=`bold 18px `+f,(!K||q<-d.measureText(K).width)&&(K=m(ie).replace(`{n}`,m(re)),q=c),Z(K,q,20,{size:18,font:f,fill:`#ff0`});',
+      '!__H.cfg.cleanHud&&(d.fillStyle=`rgba(0,0,0,.5)`,d.fillRect(0,0,c,28),d.font=`bold 18px `+f,(!K||q<-d.measureText(K).width)&&(K=m(ie).replace(`{n}`,m(re)),q=c),Z(K,q,20,{size:18,font:f,fill:`#ff0`}));'],
     ['Je-vip',
       'Z(`VIP0`,96+d.measureText(t).width,72,',
       'Z(__H.cfg.vipText||`VIP0`,96+d.measureText(t).width,72,'],
+    ['Je-warn',
+      'Z("warning: unused variable: `coins`",16,108,{size:14,font:ue,fill:`#ff0`,bold:!1}),',
+      '!__H.cfg.cleanHud&&Z("warning: unused variable: `coins`",16,108,{size:14,font:ue,fill:`#ff0`,bold:!1}),'],
     ['Je-mobile-btn',
       'Ge(`图鉴`,1094,40,72,28,()=>{G=!0},16),',
       '(__H._isMobile()&&Ge(`Menu`,1016,40,72,28,()=>__H.toggleUI(),16)),Ge(`图鉴`,1094,40,72,28,()=>{G=!0},16),'],
+    ['Je-gag-open', 'let r=v.crab_ferris;if(', 'if(!__H.cfg.cleanHud){let r=v.crab_ferris;if('],
+    ['Je-gag-close',
+      'Z(`嗯？`,1132,502,{align:`center`,size:26,font:f,fill:`#000`})),Ge(`减`,726,672,',
+      'Z(`嗯？`,1132,502,{align:`center`,size:26,font:f,fill:`#000`}))}Ge(`减`,726,672,'],
+    ['Je-default-txt',
+      'd.fillStyle=`rgba(0,0,0,.55)`,d.fillRect(470,676,86,20),Z(`Default Text`,513,691,{align:`center`,size:13,font:`Arial`,fill:`#fff`,bold:!1}),',
+      '!__H.cfg.cleanHud&&(d.fillStyle=`rgba(0,0,0,.55)`,d.fillRect(470,676,86,20),Z(`Default Text`,513,691,{align:`center`,size:13,font:`Arial`,fill:`#fff`,bold:!1})),'],
+    ['Je-of0',
+      'Z(`已钓 `+g.caught+` of 0`,1264,704,{align:`right`,size:36}),',
+      'Z(`已钓 `+g.caught+(__H.cfg.cleanHud?``:` of 0`),1264,704,{align:`right`,size:36}),'],
+    ['Je-stray-box',
+      'd.fillStyle=`#fff`,d.fillRect(980,708,34,12),',
+      '!__H.cfg.cleanHud&&(d.fillStyle=`#fff`,d.fillRect(980,708,34,12)),'],
+    ['Ze-fake-cursor', 'G&&Xe(),Ye())}', 'G&&Xe(),!__H.cfg.cleanHud&&Ye())}'],
+    ['Qe-watermark',
+      'Z(`未注册版 抠图大师 UNREGISTERED`,c/2,150,{align:`center`,size:30,font:f,fill:`#fff`,alpha:.3}),',
+      '!__H.cfg.cleanHud&&Z(`未注册版 抠图大师 UNREGISTERED`,c/2,150,{align:`center`,size:30,font:f,fill:`#fff`,alpha:.3}),'],
     ['keydown-guard',
       'addEventListener(`keydown`,e=>{x===`play`&&(',
       'addEventListener(`keydown`,e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName))return;x===`play`&&('],
@@ -266,6 +289,7 @@
             ${chk('espLines', 'Snaplines')}
             <div class="sep">Removals & HUD</div>
             ${chk('cleanMode', 'No Visual FX')}
+            ${chk('cleanHud', 'Clean HUD')}
             ${chk('watermark', 'Watermark')}
             <div class="sep">World</div>
             <button class="btn" id="btn-bg">Change Skybox</button>
@@ -431,7 +455,7 @@
 
     const CHECKS = [
       'autoFish', 'autoFire', 'silentAim', 'noCorro', 'sureCatch', 'rapidFire', 'freeShot',
-      'espBox', 'espInfo', 'espLines', 'cleanMode', 'watermark', 'freezeCrabs', 'highBets',
+      'espBox', 'espInfo', 'espLines', 'cleanMode', 'cleanHud', 'watermark', 'freezeCrabs', 'highBets',
     ];
     for (const key of CHECKS) {
       const el = $('chk-' + key);

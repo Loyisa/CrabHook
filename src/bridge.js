@@ -1,6 +1,5 @@
 // Appended inside the patched game ES module scope; accesses live game locals directly.
 (() => {
-  let wasClean = false;
   const prio = cr => (cr.skin.tier === 4 ? 1e6 : cr.skin.mult);
   const angTo = (tx, ty) => h(Math.atan2(Math.min(ty, X.y - 40) - X.y, tx - X.x), -Math.PI + 0.12, -0.12);
   const ensurePlay = () => {
@@ -166,15 +165,9 @@
       return crab ? { x: aim.x, y: aim.y, crab, ang: rot ? aim.ang : undefined } : null;
     },
     preRender(cCfg) {
-      if (cCfg.cleanMode) {
-        P = F = I = L = R = z = N = 0;
-        if (B >= 0) { xe = B; B = -1; V = 0; }
-        Object.assign(Y, { x: -200, y: -200, tx: -200, ty: -200, wait: 9, click: 0 });
-        wasClean = true;
-      } else if (wasClean) {
-        Y.wait = 0;
-        wasClean = false;
-      }
+      if (!cCfg.cleanMode) return;
+      P = F = I = L = R = z = N = 0;
+      if (B >= 0) { xe = B; B = -1; V = 0; }
     },
     tick(dt, cCfg) {
       if (x !== 'play' || G || !cCfg.autoFish) return;

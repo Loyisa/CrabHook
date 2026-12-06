@@ -425,6 +425,29 @@ console.log('=== Suite A: dist/CrabHook.js full end-to-end ===');
   setRange('rng-spawnRate', 1);
   setCheck('chk-cleanMode', false);
 
+  // Clean HUD: removes 抠图大师, Rust ad, 在线客服 cat + click blocker, Default Text, warning, ticker, of 0
+  setCheck('chk-cleanHud', true);
+  env.getCanvas()._drawnTexts.length = 0;
+  env.stepFrames(2, 40);
+  const clutterKeywords = ['抠图大师', 'Rewrite it', 'in Rust!!', '在线客服', 'Default Text', 'unused variable', ' of 0'];
+  assert.equal(
+    env.getCanvas()._drawnTexts.some(s => clutterKeywords.some(k => s.includes(k))),
+    false,
+    `Clean HUD must suppress all gag HUD elements, drew: ${env.getCanvas()._drawnTexts.filter(s => clutterKeywords.some(k => s.includes(k)))}`
+  );
+  // Clicking the old 在线客服 cat position (1216, 560) should fire a hook instead of being blocked by the cat
+  setCheck('chk-freeShot', false);
+  ui('in-coins').value = '5000';
+  ui('btn-set-coins').onclick();
+  env.getCanvas().dispatchEvent({ type: 'pointerdown', preventDefault() {}, clientX: 1216, clientY: 560, pointerId: 12 });
+  env.getCanvas().dispatchEvent({ type: 'pointerup', pointerId: 12 });
+  env.winTarget.dispatchEvent({ type: 'pagehide' });
+  assert.ok(env.getSaved().coins < 5000, 'Clicking old cat spot with Clean HUD ON should fire a hook (not hit cat)');
+  setCheck('chk-cleanHud', false);
+  env.getCanvas()._drawnTexts.length = 0;
+  env.stepFrames(2, 40);
+  assert.ok(env.getCanvas()._drawnTexts.some(s => s.includes('抠图大师')), 'Disabling Clean HUD should restore gag HUD');
+
   // VIP Spoofer (replaces hardcoded VIP0 on canvas + persists in cfg)
   ui('btn-vip-max').onclick();
   assert.equal(ui('in-vip').value, 'VIP999');

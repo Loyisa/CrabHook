@@ -61,7 +61,7 @@ dist/
 
 ### Visuals
 - **ESP**：`Box ESP`（按稀有度着色方框）、`Name ESP`（英文 ID 与倍率）、`Snaplines`（Boss 与稀有蟹追踪射线）
-- **Removals & HUD**：`No Visual FX`（零延迟彻底屏蔽黑屏闪光、色相闪烁滤镜、震屏、白屏翻页转场、Boss 红黑频闪横幅、GPU 红条、满屏红字报错与假鼠标）、`Watermark`（右上角常驻状态条）
+- **Removals & HUD**：`No Visual FX`（零延迟彻底屏蔽黑屏闪光、色相闪烁滤镜、震屏、白屏翻页转场、Boss 红黑频闪横幅、GPU 红条与满屏红字报错）、`Clean HUD`（一键隐藏抠图大师水印、Rewrite it in Rust!! 广告、在线客服猫与点击遮挡、Default Text、unused variable 警告、顶部假公告、杂散白块、已钓 `of 0` 及假鼠标指针）、`Watermark`（右上角常驻状态条）
 - **World**：`Change Skybox`（切换内置场景背景）
 
 ### Exploits
