@@ -70,7 +70,7 @@ dist/
 
 ### Misc
 - **Economy**：自定义设定金币、`+10K` / `+1M` / `99.9M` / `Welfare`、`High Stakes (50K)`、`Multiplier`（`1x` / `5x` / `10x` / `100x`）
-- **Profile**：`Unlock All`（解锁全图鉴）、`Reset Profile`（二次点击重置游戏存档）
+- **Profile**：`VIP Spoofer`（自定义替换左上角写死的 `VIP0` 徽章，支持一键 `VIP999` 或输入任意文案）、`Unlock All`（解锁全图鉴）、`Reset Profile`（二次点击重置游戏存档）
 
 ## 本地构建与测试
 

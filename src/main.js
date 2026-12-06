@@ -43,7 +43,7 @@
     // Exploits
     spawnRate: 1, freezeCrabs: false,
     // Misc
-    highBets: false, rewardMul: 1,
+    highBets: false, rewardMul: 1, vipText: '',
     // UI state (persisted)
     menuOpen: true, menuCollapsed: false, activeTab: 'aimbot',
   };
@@ -187,6 +187,9 @@
     ['ze-back', 'i=1500*e*(n.crab?.7:1);', 'i=1500*e*(__H.cfg.hookSpeed||1)*(n.crab?.7:1);'],
     ['He-size', 'let r=46+n.tier*5,', 'let r=46+Math.min(n.tier,9)*5,'],
     ['Ze-esp', 'if(x===`play`){He();', 'if(x===`play`){!G&&__H._draw();He();'],
+    ['Je-vip',
+      'Z(`VIP0`,96+d.measureText(t).width,72,',
+      'Z(__H.cfg.vipText||`VIP0`,96+d.measureText(t).width,72,'],
     ['Je-mobile-btn',
       'Ge(`图鉴`,1094,40,72,28,()=>{G=!0},16),',
       '(__H._isMobile()&&Ge(`Menu`,1016,40,72,28,()=>__H.toggleUI(),16)),Ge(`图鉴`,1094,40,72,28,()=>{G=!0},16),'],
@@ -305,6 +308,10 @@
               </div>
             </div>
             <div class="sep">Profile</div>
+            <div class="row">
+              <input type="text" id="in-vip" placeholder="VIP Spoofer (VIP0)" maxlength="20" />
+              <button class="btn" id="btn-vip-max">VIP999</button>
+            </div>
             <button class="btn" id="btn-dex">Unlock All</button>
             <button class="btn warn" id="btn-reset">Reset Profile</button>
           </div>
@@ -398,9 +405,11 @@
       'btn-sp5': () => rtApi?.spawn(selSkin.value, 5),
       'btn-dex': () => rtApi?.unlockDex(),
       'btn-bg': () => rtApi?.nextBg(),
+      'btn-vip-max': () => { cfg.vipText = 'VIP999'; saveCfg(); },
     };
     for (const [id, fn] of Object.entries(ACTIONS)) $(id).onclick = () => { fn(); syncUI(); };
     $('in-coins').addEventListener('keydown', e => { if (e.key === 'Enter') { rtApi?.setCoins($('in-coins').value); syncUI(); } });
+    $('in-vip').oninput = e => { cfg.vipText = e.target.value; saveCfg(); };
 
     let resetArmed = false, resetTimer = null;
     $('btn-reset').onclick = () => {
@@ -469,6 +478,7 @@
         $('rng-' + id).value = cfg[key];
         $('val-' + id).textContent = fmt(Number(cfg[key]));
       }
+      if ($('in-vip').value !== cfg.vipText) $('in-vip').value = cfg.vipText;
     };
 
     document.body.appendChild(host);

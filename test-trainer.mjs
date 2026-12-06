@@ -68,9 +68,12 @@ class MockElement extends MockEventTarget {
   closest() { return null; }
   getContext() {
     const noop = () => {};
+    if (!this._drawnTexts) this._drawnTexts = [];
     return {
       save: noop, restore: noop, translate: noop, rotate: noop, scale: noop, transform: noop, setTransform: noop,
-      fillRect: noop, strokeRect: noop, strokeText: noop, fillText: noop, drawImage: noop,
+      fillRect: noop, strokeRect: noop, strokeText: noop,
+      fillText: s => { this._drawnTexts.push(String(s)); },
+      drawImage: noop,
       beginPath: noop, closePath: noop, moveTo: noop, lineTo: noop, quadraticCurveTo: noop, arc: noop,
       stroke: noop, fill: noop, clip: noop,
       measureText: s => ({ width: String(s).length * 10 }),
@@ -403,6 +406,19 @@ console.log('=== Suite A: dist/CrabHook.js full end-to-end ===');
   assert.equal(env.getCfg().menuCollapsed, true, 'menuCollapsed=true must be persisted');
   ui('btn-collapse').onclick();
   assert.equal(env.getCfg().menuCollapsed, false);
+
+  // VIP Spoofer (replaces hardcoded VIP0 on canvas + persists in cfg)
+  ui('btn-vip-max').onclick();
+  assert.equal(ui('in-vip').value, 'VIP999');
+  assert.equal(env.getCfg().vipText, 'VIP999');
+  env.getCanvas()._drawnTexts.length = 0;
+  env.stepFrames(2, 40);
+  assert.ok(env.getCanvas()._drawnTexts.includes('VIP999'), 'Canvas HUD should render spoofed VIP999');
+  ui('in-vip').oninput({ target: { value: 'SVIP MAX' } });
+  env.getCanvas()._drawnTexts.length = 0;
+  env.stepFrames(2, 40);
+  assert.ok(env.getCanvas()._drawnTexts.includes('SVIP MAX'), 'Canvas HUD should render custom VIP text');
+  ui('in-vip').oninput({ target: { value: '' } });
 
   // Unlock All + Reset Profile (verify via Watermark & storage)
   setCheck('chk-watermark', true);

@@ -67,7 +67,8 @@ button.btn.active{background:#3369ad;outline:1px solid #4296fa;outline-offset:-1
 button.btn.warn{background:rgba(180,48,48,.65)}
 button.btn.warn:hover{background:rgba(215,60,60,.95)}
 
-input[type="number"],select{width:100%;min-width:0;height:var(--btn);background:var(--bg);color:#fff;border:0;padding:0 5px;font-size:var(--fs);outline:none;user-select:text}
-input[type="number"]:hover,select:hover{background:var(--hov)}
-input[type="number"]:focus,select:focus{background:rgba(66,150,250,.55)}
+input[type="number"],input[type="text"],select{width:100%;min-width:0;height:var(--btn);background:var(--bg);color:#fff;border:0;padding:0 5px;font-size:var(--fs);outline:none;user-select:text}
+input[type="number"]:hover,input[type="text"]:hover,select:hover{background:var(--hov)}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{background:rgba(66,150,250,.55)}
+input::placeholder{color:#8fa4c4}
 select option{background:#141923;color:#fff}
