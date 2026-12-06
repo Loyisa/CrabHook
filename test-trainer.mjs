@@ -407,6 +407,24 @@ console.log('=== Suite A: dist/CrabHook.js full end-to-end ===');
   ui('btn-collapse').onclick();
   assert.equal(env.getCfg().menuCollapsed, false);
 
+  // No Visual FX: zero-frame leak test (spawning & catching Boss must produce ZERO flash/filter/GPU bar/strobe/error rain)
+  setCheck('chk-cleanMode', true);
+  setRange('rng-spawnRate', 0);
+  ui('btn-catchall').onclick(); // Clear any existing Tier3 crabs first so floating catch text doesn't confound black-flash check
+  env.stepFrames(60, 40); // Let old floating texts fade out without spawning new Tier3 crabs
+  env.getCanvas()._drawnTexts.length = 0;
+  ui('btn-boss1').onclick();
+  ui('btn-catchall').onclick(); // Sets I=1, F=3.5, L=3.5, P=1, R=4, N=3, B=nextBg
+  env.stepFrames(2, 40);
+  assert.equal(env.getCanvas().style.filter, 'saturate(1.3)', 'No Visual FX must prevent hue-rotate/contrast flash even on catch frame');
+  assert.equal(
+    env.getCanvas()._drawnTexts.some(s => s.includes('GPU acceleration') || s.includes('我中意钓蟹') || s.includes('error[E') || s.includes('UNSAFE CRAB')),
+    false,
+    'No Visual FX must suppress GPU bar, black flash, strobe Boss banner, and error rain'
+  );
+  setRange('rng-spawnRate', 1);
+  setCheck('chk-cleanMode', false);
+
   // VIP Spoofer (replaces hardcoded VIP0 on canvas + persists in cfg)
   ui('btn-vip-max').onclick();
   assert.equal(ui('in-vip').value, 'VIP999');

@@ -125,6 +125,7 @@
     _bind(api) { rtApi = api; hack._mounted = true; applyBets(); syncUI(); },
     _onReady() { syncUI(); },
     _resolveManualShot(cx, cy) { return rtApi?.resolveManualShot(cx, cy, cfg) || null; },
+    _preRender() { rtApi?.preRender(cfg); },
     _draw() { rtApi?.drawOverlay(cfg); },
     _isMobile() { return isMobile; },
     _tick(dt) {
@@ -196,6 +197,7 @@
     ['keydown-guard',
       'addEventListener(`keydown`,e=>{x===`play`&&(',
       'addEventListener(`keydown`,e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName))return;x===`play`&&('],
+    ['rt-prerender', 'else{ze(t),x===`title`?Qe():Ze();', 'else{ze(t),__H._preRender(),x===`title`?Qe():Ze();'],
     ['rt-tag',
       'addEventListener(`pagehide`,_),requestAnimationFrame(rt);',
       'addEventListener(`pagehide`,_),rt.__crabHack=!0,requestAnimationFrame(rt);'],
@@ -263,7 +265,7 @@
             ${chk('espInfo', 'Name ESP')}
             ${chk('espLines', 'Snaplines')}
             <div class="sep">Removals & HUD</div>
-            ${chk('cleanMode', 'No Flash & Shake')}
+            ${chk('cleanMode', 'No Visual FX')}
             ${chk('watermark', 'Watermark')}
             <div class="sep">World</div>
             <button class="btn" id="btn-bg">Change Skybox</button>

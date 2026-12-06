@@ -61,7 +61,7 @@ dist/
 
 ### Visuals
 - **ESP**：`Box ESP`（按稀有度着色方框）、`Name ESP`（英文 ID 与倍率）、`Snaplines`（Boss 与稀有蟹追踪射线）
-- **Removals & HUD**：`No Flash & Shake`（去黑屏/震屏/GPU 红条/红字报错/假鼠标）、`Watermark`（右上角常驻状态条）
+- **Removals & HUD**：`No Visual FX`（零延迟彻底屏蔽黑屏闪光、色相闪烁滤镜、震屏、白屏翻页转场、Boss 红黑频闪横幅、GPU 红条、满屏红字报错与假鼠标）、`Watermark`（右上角常驻状态条）
 - **World**：`Change Skybox`（切换内置场景背景）
 
 ### Exploits

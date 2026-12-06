@@ -165,12 +165,18 @@
       const rot = !cCfg.silentAim, { crab, aim } = pickTarget(cCfg, rot);
       return crab ? { x: aim.x, y: aim.y, crab, ang: rot ? aim.ang : undefined } : null;
     },
-    tick(dt, cCfg) {
+    preRender(cCfg) {
       if (cCfg.cleanMode) {
-        P = F = I = L = R = z = 0;
+        P = F = I = L = R = z = N = 0;
+        if (B >= 0) { xe = B; B = -1; V = 0; }
         Object.assign(Y, { x: -200, y: -200, tx: -200, ty: -200, wait: 9, click: 0 });
         wasClean = true;
-      } else if (wasClean) { Y.wait = 0; wasClean = false; }
+      } else if (wasClean) {
+        Y.wait = 0;
+        wasClean = false;
+      }
+    },
+    tick(dt, cCfg) {
       if (x !== 'play' || G || !cCfg.autoFish) return;
 
       const rot = !cCfg.silentAim, { crab, aim, vis } = pickTarget(cCfg, rot);
